@@ -9,22 +9,25 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 @Slf4j
 public class StatementStudentRepository implements StudentRepository {
 
+    private final Map<String, Student> studentMap = new HashMap<>();
     @Override
     public int save(Student student){
         //todo#1 insert student
-
+        studentMap.put(student.getId(), student);
         return 0;
     }
 
     @Override
     public Optional<Student> findById(String id){
         //todo#2 student 조회
-
+        studentMap.get(id);
         return Optional.empty();
     }
 
