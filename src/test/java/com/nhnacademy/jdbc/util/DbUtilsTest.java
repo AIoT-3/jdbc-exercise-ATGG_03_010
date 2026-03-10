@@ -9,8 +9,8 @@ import java.sql.SQLException;
 class DbUtilsTest {
     private static Connection connection = null;
 
-    @BeforeAll
-    static void setUp(){
+    @BeforeAll // 테스트 시작되기 전에 딱 한번 실행
+    static void setUp(){ // 테스트를 위해 테스트 시작 전 DB 서버로 가는 다리 연결
         log.info("connection open()");
         connection = DbUtils.getConnection();
     }
@@ -24,10 +24,10 @@ class DbUtilsTest {
     @Test
     @DisplayName("mysql driver load : success")
     void mtsql_driverLoadTest(){
-        try {
+        try { // pom.xml에 잘 입력 했나 확인
             Class<?> driver = Class.forName("com.mysql.cj.jdbc.Driver");
             log.info("driver:{}", driver.getName());
-            Assertions.assertEquals(driver.getName(),com.mysql.cj.jdbc.Driver.class.getName());
+            Assertions.assertEquals(driver.getName(),com.mysql.cj.jdbc.Driver.class.getName()); // 드라이브 명 일치 검사
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
