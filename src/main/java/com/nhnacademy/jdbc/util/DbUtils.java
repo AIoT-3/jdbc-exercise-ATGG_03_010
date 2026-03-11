@@ -13,7 +13,7 @@ public class DbUtils {
         Connection connection = null;
         try {
             //todo#0 {ip},{database},{username},{password} 설정합니다.
-            connection = DriverManager.getConnection("jdbc:mysql://{ip}:3306/{database}","{username}","{password}");
+            connection = DriverManager.getConnection("jdbc:mysql://s4.java21.net:13306/nhn_academy_10","nhn_academy_10","hrEgIX$fTXw6kJR&");
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
