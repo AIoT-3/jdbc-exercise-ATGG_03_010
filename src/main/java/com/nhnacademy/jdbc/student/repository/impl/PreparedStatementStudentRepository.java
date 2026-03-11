@@ -14,7 +14,12 @@ public class PreparedStatementStudentRepository implements StudentRepository {
     @Override
     public int save(Student student){
         //todo#1 학생 등록
-
+        try(Connection connection = DbUtils.getConnection();
+            Statement statement = connection.createStatement();) {
+            statement.executeUpdate("insert into")
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         return 0;
     }
 
