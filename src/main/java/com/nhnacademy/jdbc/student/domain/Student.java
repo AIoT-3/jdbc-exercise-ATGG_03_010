@@ -1,10 +1,12 @@
 package com.nhnacademy.jdbc.student.domain;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 @Getter
+@EqualsAndHashCode // equals, hashcode 작성해주는 롬복
 public class Student {
 
     public enum GENDER{
@@ -23,5 +25,13 @@ public class Student {
         this.gender = gender;
         this.age = age;
         this.createdAt = LocalDateTime.now();
+    }
+
+    public Student(String id, String name, GENDER gender, Integer age, LocalDateTime createdAt){
+        this.id = id;
+        this.name = name;
+        this.gender = gender;
+        this.age = age;
+        this.createdAt = createdAt;
     }
 }
