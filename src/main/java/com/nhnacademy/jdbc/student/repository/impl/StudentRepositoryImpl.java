@@ -119,17 +119,53 @@ public class StudentRepositoryImpl implements StudentRepository {
             throw new RuntimeException(e);
         }
     }
-
+    // totalCount 전체 row 갯수를 구합니다.
     @Override
     public long totalCount(Connection connection) {
         //todo#4 totalCount 구현
+        String sql = "select count(*) from jdbc_students";
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            try(ResultSet resultSet = statement.executeQuery()){
+                if(resultSet.next()){
+                    return resultSet.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         return 0l;
     }
-
+    // 페이징처리된 결과를 반환 합니다.
     @Override
     public Page<Student> findAll(Connection connection, int page, int pageSize) {
         //todo#5 페이징 처리 구현
-        return null;
+        int offset = (page -1) * pageSize;
+        int limit = pageSize;
+        String sql = "select * from jdbc_students order by id desc limit ?,?";
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, offset);
+            statement.setInt(2, limit);
+            List<Student> studentList = new ArrayList<>(pageSize);
+            try(ResultSet resultSet = statement.executeQuery()){
+                while(resultSet.next()){
+                    Student student = new Student(
+                            resultSet.getString("id"),
+                            resultSet.getString("name"),
+                            Student.GENDER.valueOf(resultSet.getString("gender")),
+                            resultSet.getInt("age"),
+                            resultSet.getTimestamp("created_at").toLocalDateTime()
+                    );
+                    studentList.add(student);
+                }
+                long totalCount = 0;
+                if(!studentList.isEmpty()){
+                    totalCount =  totalCount(connection);
+                }
+                return new Page<Student>(studentList, totalCount);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
